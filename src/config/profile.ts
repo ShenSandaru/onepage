@@ -10,6 +10,8 @@ export interface ContactLink {
   id: string;
   name: string;
   description: string;
+  /** Short display handle or domain shown subtly on the card */
+  handle?: string;
   href: string;
   icon: PlatformIconName;
   /** Highlights the link in the primary section at the top */
@@ -32,10 +34,61 @@ export interface ProfileConfig {
   seo: {
     title: string;
     description: string;
-    url: string;
+    /** Optional canonical site URL (leave empty until live) */
+    url?: string;
   };
   contactLinks: ContactLink[];
 }
+
+/**
+ * Centralized contact endpoints.
+ * Leave any optional value empty ("") to keep its card hidden until ready.
+ */
+const contactEndpoints = {
+  github: "https://github.com/ShenSandaru",
+  linkedin: "https://www.linkedin.com/in/shen-rathnayaka/",
+  devpost: "https://devpost.com/ShenSandaru",
+  /** Add your real email address (e.g. "name@example.com") to enable the Email card */
+  email: "",
+  /** Add your real portfolio URL (e.g. "https://yourdomain.com") to enable the Portfolio card */
+  portfolio: "",
+  /** Add your real X (Twitter) profile URL (e.g. "https://x.com/yourhandle") to enable the X card */
+  x: "",
+};
+
+/**
+ * Validates whether a contact link has a real, navigable URL or mailto address.
+ * Links with empty or placeholder hrefs are hidden from visitors.
+ */
+export function isValidContactHref(href: string): boolean {
+  const trimmed = href.trim();
+  if (!trimmed) return false;
+
+  if (trimmed.startsWith("mailto:")) {
+    const email = trimmed.slice("mailto:".length).trim();
+    return email.length > 0 && email.includes("@");
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function formatDisplayHandle(url: string): string | undefined {
+  if (!url.trim()) return undefined;
+  try {
+    const parsed = new URL(url);
+    const path = parsed.pathname.replace(/\/+$/, "");
+    return `${parsed.hostname.replace(/^www\./, "")}${path}`;
+  } catch {
+    return undefined;
+  }
+}
+
+const cleanEmail = contactEndpoints.email.trim();
 
 /**
  * Centralized profile & contact link configuration.
@@ -55,14 +108,15 @@ export const profileConfig: ProfileConfig = {
     title: "Shen Sandaru — IT Undergraduate | Software Developer",
     description:
       "Passionate about software engineering, building useful digital products, and exploring new technologies. Connect with Shen Sandaru.",
-    url: "https://shensandaru.dev",
+    url: contactEndpoints.portfolio || undefined,
   },
   contactLinks: [
     {
       id: "github",
       name: "GitHub",
       description: "View my projects and open-source contributions",
-      href: "https://github.com/shensandaru",
+      handle: "github.com/ShenSandaru",
+      href: contactEndpoints.github,
       icon: "github",
       featured: true,
     },
@@ -70,7 +124,8 @@ export const profileConfig: ProfileConfig = {
       id: "linkedin",
       name: "LinkedIn",
       description: "Connect with me professionally",
-      href: "https://linkedin.com/in/shensandaru",
+      handle: "in/shen-rathnayaka",
+      href: contactEndpoints.linkedin,
       icon: "linkedin",
       featured: true,
     },
@@ -78,30 +133,34 @@ export const profileConfig: ProfileConfig = {
       id: "email",
       name: "Email",
       description: "Send me an email directly",
-      href: "mailto:hello@shensandaru.dev",
+      handle: cleanEmail || undefined,
+      href: cleanEmail ? `mailto:${cleanEmail}` : "",
       icon: "email",
       featured: true,
-      copyValue: "hello@shensandaru.dev",
+      copyValue: cleanEmail || undefined,
     },
     {
       id: "portfolio",
       name: "Portfolio",
       description: "Explore my personal website and work",
-      href: "https://shensandaru.dev",
+      handle: formatDisplayHandle(contactEndpoints.portfolio),
+      href: contactEndpoints.portfolio,
       icon: "portfolio",
     },
     {
       id: "x",
       name: "X (Twitter)",
       description: "Follow my updates",
-      href: "https://x.com/shensandaru",
+      handle: formatDisplayHandle(contactEndpoints.x),
+      href: contactEndpoints.x,
       icon: "x",
     },
     {
       id: "devpost",
       name: "Devpost",
       description: "Explore my hackathon projects",
-      href: "https://devpost.com/shensandaru",
+      handle: "devpost.com/ShenSandaru",
+      href: contactEndpoints.devpost,
       icon: "devpost",
     },
   ],

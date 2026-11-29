@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: profileConfig.seo.title,
     description: profileConfig.seo.description,
-    url: profileConfig.seo.url,
+    ...(profileConfig.seo.url ? { url: profileConfig.seo.url } : {}),
     siteName: profileConfig.name,
     type: "profile",
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0D1117",
+  themeColor: "#090B10",
   colorScheme: "dark",
 };
 
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0D1117] text-[#E6EDF3] selection:bg-sky-500/30 selection:text-sky-100">
+      <body className="min-h-full bg-[#090B10] text-[#F5F7FA] selection:bg-[#63B3ED]/25 selection:text-[#F5F7FA]">
         {children}
       </body>
     </html>

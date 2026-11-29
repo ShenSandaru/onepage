@@ -20,7 +20,7 @@ export function CopyButton({ value, label = "Copy email address" }: CopyButtonPr
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored if clipboard permission is unavailable
+      // Ignore if clipboard permissions are unavailable
     }
   }
 
@@ -30,7 +30,7 @@ export function CopyButton({ value, label = "Copy email address" }: CopyButtonPr
       onClick={handleCopy}
       aria-label={copied ? "Copied to clipboard" : label}
       title={copied ? "Copied!" : label}
-      className="relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.08] hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+      className="relative z-10 inline-flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg border border-white/[0.08] bg-[#171C26] text-[#929BAA] transition-all duration-200 hover:border-[#63B3ED]/35 hover:bg-[#1E2533] hover:text-[#F5F7FA] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#63B3ED] md:h-8 md:w-8"
     >
       {copied ? (
         <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />

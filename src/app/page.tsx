@@ -1,83 +1,99 @@
 import { ContactLinkCard } from "@/components/ContactLinkCard";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { profileConfig } from "@/config/profile";
+import { isValidContactHref, profileConfig } from "@/config/profile";
 
 export default function HomePage() {
-  const featuredLinks = profileConfig.contactLinks.filter((link) => link.featured);
-  const secondaryLinks = profileConfig.contactLinks.filter((link) => !link.featured);
+  const activeLinks = profileConfig.contactLinks.filter((link) =>
+    isValidContactHref(link.href)
+  );
+  const featuredLinks = activeLinks.filter((link) => link.featured);
+  const secondaryLinks = activeLinks.filter((link) => !link.featured);
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
-      {/* Subtle ambient background glow */}
+    <div className="relative flex min-h-dvh w-full flex-col justify-center overflow-x-clip">
+      {/* Subtle architectural background grid */}
+      <div
+        className="bg-architectural-grid pointer-events-none fixed inset-0 -z-20"
+        aria-hidden="true"
+      />
+
+      {/* Restrained overhead ambient lighting */}
       <div
         className="pointer-events-none fixed inset-0 -z-10"
         aria-hidden="true"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 70% 45% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 68%), radial-gradient(ellipse 50% 40% at 80% 100%, rgba(99, 102, 241, 0.08), transparent 70%)",
+            "radial-gradient(ellipse 60% 38% at 50% -8%, rgba(99, 179, 237, 0.09), transparent 72%), radial-gradient(ellipse 45% 32% at 85% 105%, rgba(99, 179, 237, 0.045), transparent 70%)",
         }}
       />
 
-      <main className="animate-fade-up w-full max-w-[520px]">
-        {/* Digital Business Card Surface */}
-        <article className="relative rounded-3xl border border-white/[0.08] bg-[#11161F]/85 p-6 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-8">
-          {/* Subtle top edge specular highlight */}
-          <div
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/30 to-transparent"
-            aria-hidden="true"
-          />
-
+      <main className="mx-auto w-full max-w-[860px] px-4 py-10 sm:px-6 sm:py-16 md:px-8 md:py-20">
+        {/* Hero / Digital Identity Header */}
+        <div className="animate-fade-up">
           <Hero profile={profileConfig} />
+        </div>
 
-          {/* Divider */}
-          <div
-            className="my-6 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"
-            aria-hidden="true"
-          />
+        {/* Elegant hairline section separator */}
+        <div
+          className="my-7 h-px bg-gradient-to-r from-transparent via-white/[0.09] to-transparent sm:my-10 sm:from-white/[0.09] sm:via-white/[0.06] sm:to-transparent"
+          aria-hidden="true"
+        />
 
-          {/* Social & Contact Links */}
-          <nav aria-label="Contact and social links">
-            {featuredLinks.length > 0 && (
-              <section aria-labelledby="primary-links-heading">
+        {/* Social & Contact Sections */}
+        <nav aria-label="Contact and social links" className="space-y-7 sm:space-y-9">
+          {featuredLinks.length > 0 && (
+            <section
+              aria-labelledby="primary-links-heading"
+              className="animate-fade-up animate-delay-1"
+            >
+              <div className="mb-3.5 flex items-baseline justify-between gap-2 sm:mb-4">
                 <h2
                   id="primary-links-heading"
-                  className="mb-3 px-1 font-mono text-[11px] font-medium tracking-widest text-slate-500 uppercase"
+                  className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-[#7D8799] uppercase sm:text-[11px]"
                 >
                   Connect
                 </h2>
-                <ul className="space-y-2.5">
-                  {featuredLinks.map((link) => (
-                    <li key={link.id}>
-                      <ContactLinkCard link={link} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                <span className="font-mono text-[10.5px] text-[#555E6E] sm:text-[11px]">
+                  Direct channels
+                </span>
+              </div>
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-3.5">
+                {featuredLinks.map((link) => (
+                  <li key={link.id} className="h-full min-w-0">
+                    <ContactLinkCard link={link} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-            {secondaryLinks.length > 0 && (
-              <section
-                aria-labelledby="more-links-heading"
-                className={featuredLinks.length > 0 ? "mt-5" : undefined}
-              >
+          {secondaryLinks.length > 0 && (
+            <section
+              aria-labelledby="more-links-heading"
+              className="animate-fade-up animate-delay-2"
+            >
+              <div className="mb-3.5 flex items-baseline justify-between gap-2 sm:mb-4">
                 <h2
                   id="more-links-heading"
-                  className="mb-3 px-1 font-mono text-[11px] font-medium tracking-widest text-slate-500 uppercase"
+                  className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-[#7D8799] uppercase sm:text-[11px]"
                 >
                   More
                 </h2>
-                <ul className="space-y-2.5">
-                  {secondaryLinks.map((link) => (
-                    <li key={link.id}>
-                      <ContactLinkCard link={link} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </nav>
-        </article>
+                <span className="font-mono text-[10.5px] text-[#555E6E] sm:text-[11px]">
+                  Work &amp; updates
+                </span>
+              </div>
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-3.5">
+                {secondaryLinks.map((link) => (
+                  <li key={link.id} className="h-full min-w-0">
+                    <ContactLinkCard link={link} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </nav>
 
         <Footer name={profileConfig.name} />
       </main>
