@@ -4,7 +4,8 @@ export type PlatformIconName =
   | "email"
   | "portfolio"
   | "x"
-  | "devpost";
+  | "devpost"
+  | "cv";
 
 export interface ContactLink {
   id: string;
@@ -16,6 +17,8 @@ export interface ContactLink {
   icon: PlatformIconName;
   /** Highlights the link in the primary section at the top */
   featured?: boolean;
+  /** Adds a subtle ambient accent glow around the card */
+  glow?: boolean;
   /** Optional raw value (e.g. email address) to enable one-click copy */
   copyValue?: string;
 }
@@ -25,6 +28,8 @@ export interface ProfileConfig {
   initials: string;
   role: string;
   bio: string;
+  /** Optional location line shown subtly in the hero */
+  location?: string;
   /** Set to a path in /public (e.g. "/avatar.jpg") or an external image URL to show a photo */
   avatarUrl?: string;
   availability: {
@@ -48,10 +53,9 @@ const contactEndpoints = {
   github: "https://github.com/ShenSandaru",
   linkedin: "https://www.linkedin.com/in/shen-rathnayaka/",
   devpost: "https://devpost.com/ShenSandaru",
-  /** Add your real email address (e.g. "name@example.com") to enable the Email card */
-  email: "",
-  /** Add your real portfolio URL (e.g. "https://yourdomain.com") to enable the Portfolio card */
-  portfolio: "",
+  email: "shensandarurath@gmail.com",
+  portfolio: "https://shenrathnayaka.me",
+  cv: "https://www.shenrathnayaka.me/shen-rathnayaka-cv.pdf",
   /** Add your real X (Twitter) profile URL (e.g. "https://x.com/yourhandle") to enable the X card */
   x: "",
 };
@@ -99,7 +103,8 @@ export const profileConfig: ProfileConfig = {
   initials: "SS",
   role: "IT Undergraduate | Software Developer",
   bio: "Passionate about software engineering, building useful digital products, and exploring new technologies.",
-  avatarUrl: "",
+  location: "Based in Colombo, Sri Lanka",
+  avatarUrl: "https://www.shenrathnayaka.me/profilePic/dp.png",
   availability: {
     show: true,
     label: "Open to opportunities",
@@ -119,6 +124,7 @@ export const profileConfig: ProfileConfig = {
       href: contactEndpoints.github,
       icon: "github",
       featured: true,
+      glow: true,
     },
     {
       id: "linkedin",
@@ -130,30 +136,31 @@ export const profileConfig: ProfileConfig = {
       featured: true,
     },
     {
-      id: "email",
-      name: "Email",
-      description: "Send me an email directly",
-      handle: cleanEmail || undefined,
-      href: cleanEmail ? `mailto:${cleanEmail}` : "",
-      icon: "email",
-      featured: true,
-      copyValue: cleanEmail || undefined,
-    },
-    {
       id: "portfolio",
       name: "Portfolio",
       description: "Explore my personal website and work",
       handle: formatDisplayHandle(contactEndpoints.portfolio),
       href: contactEndpoints.portfolio,
       icon: "portfolio",
+      featured: true,
+      glow: true,
     },
     {
-      id: "x",
-      name: "X (Twitter)",
-      description: "Follow my updates",
-      handle: formatDisplayHandle(contactEndpoints.x),
-      href: contactEndpoints.x,
-      icon: "x",
+      id: "email",
+      name: "Email",
+      description: "Send me an email directly",
+      handle: cleanEmail || undefined,
+      href: cleanEmail ? `mailto:${cleanEmail}` : "",
+      icon: "email",
+      copyValue: cleanEmail || undefined,
+    },
+    {
+      id: "cv",
+      name: "CV / Resume",
+      description: "View or download my latest resume",
+      handle: "shen-rathnayaka-cv.pdf",
+      href: contactEndpoints.cv,
+      icon: "cv",
     },
     {
       id: "devpost",
@@ -162,6 +169,14 @@ export const profileConfig: ProfileConfig = {
       handle: "devpost.com/ShenSandaru",
       href: contactEndpoints.devpost,
       icon: "devpost",
+    },
+    {
+      id: "x",
+      name: "X (Twitter)",
+      description: "Follow my updates",
+      handle: formatDisplayHandle(contactEndpoints.x),
+      href: contactEndpoints.x,
+      icon: "x",
     },
   ],
 };

@@ -1,10 +1,11 @@
+import { MapPin } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import type { ProfileConfig } from "@/config/profile";
 
 interface HeroProps {
   profile: Pick<
     ProfileConfig,
-    "name" | "initials" | "role" | "bio" | "avatarUrl" | "availability"
+    "name" | "initials" | "role" | "bio" | "location" | "avatarUrl" | "availability"
   >;
 }
 
@@ -34,9 +35,9 @@ export function Hero({ profile }: HeroProps) {
         aria-hidden="true"
       />
 
-      <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:text-left">
+      <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:text-left">
         {/* Identity block: centered vertical stack on mobile, horizontal editorial layout on sm+ */}
-        <div className="flex w-full min-w-0 flex-col items-center gap-4 sm:w-auto sm:flex-1 sm:flex-row sm:items-center sm:gap-6">
+        <div className="flex w-full min-w-0 flex-col items-center gap-3.5 sm:w-auto sm:flex-1 sm:flex-row sm:items-center sm:gap-6">
           <Avatar
             name={profile.name}
             initials={profile.initials}
@@ -51,11 +52,11 @@ export function Hero({ profile }: HeroProps) {
           )}
 
           <div className="w-full min-w-0">
-            <h1 className="bg-gradient-to-b from-[#F5F7FA] to-[#C8D1DF] bg-clip-text text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] break-words text-transparent min-[375px]:text-[30px] sm:text-[36px] sm:leading-[1.12]">
+            <h1 className="bg-gradient-to-b from-[#F5F7FA] to-[#C8D1DF] bg-clip-text text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] break-words text-transparent min-[375px]:text-[29px] sm:text-[36px] sm:leading-[1.12]">
               {profile.name}
             </h1>
 
-            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] font-medium min-[375px]:text-sm sm:justify-start sm:gap-x-2.5 sm:text-[15px]">
+            <p className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] font-medium min-[375px]:text-sm sm:mt-2 sm:justify-start sm:gap-x-2.5 sm:text-[15px]">
               {roleParts.length === 2 ? (
                 <>
                   <span className="text-[#63B3ED]">{roleParts[0]}</span>
@@ -69,9 +70,20 @@ export function Hero({ profile }: HeroProps) {
               )}
             </p>
 
-            <p className="mx-auto mt-3 max-w-[38ch] text-[13.5px] leading-[1.65] text-[#929BAA] min-[375px]:text-sm sm:mx-0 sm:max-w-[54ch] sm:text-[15px]">
+            <p className="mx-auto mt-2.5 max-w-[36ch] text-[13.5px] leading-[1.6] text-[#929BAA] min-[375px]:text-sm sm:mx-0 sm:mt-3 sm:max-w-[54ch] sm:text-[15px] sm:leading-[1.65]">
               {profile.bio}
             </p>
+
+            {profile.location && (
+              <p className="mt-2.5 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#7D8799] sm:mt-3 sm:justify-start sm:text-[13px]">
+                <MapPin
+                  className="h-3.5 w-3.5 shrink-0 text-[#63B3ED]/85"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>{profile.location}</span>
+              </p>
+            )}
           </div>
         </div>
 

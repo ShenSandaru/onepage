@@ -15,20 +15,44 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+function getSiteUrl(): string | undefined {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return profileConfig.seo.url;
+}
+
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: profileConfig.seo.title,
   description: profileConfig.seo.description,
   openGraph: {
     title: profileConfig.seo.title,
     description: profileConfig.seo.description,
-    ...(profileConfig.seo.url ? { url: profileConfig.seo.url } : {}),
+    ...(siteUrl ? { url: siteUrl } : {}),
     siteName: profileConfig.name,
     type: "profile",
+    ...(profileConfig.avatarUrl
+      ? {
+          images: [
+            {
+              url: profileConfig.avatarUrl,
+              alt: profileConfig.name,
+            },
+          ],
+        }
+      : {}),
   },
   twitter: {
     card: "summary",
     title: profileConfig.seo.title,
     description: profileConfig.seo.description,
+    ...(profileConfig.avatarUrl ? { images: [profileConfig.avatarUrl] } : {}),
   },
 };
 

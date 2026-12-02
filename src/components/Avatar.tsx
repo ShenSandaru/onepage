@@ -17,13 +17,13 @@ export function Avatar({ name, initials, avatarUrl }: AvatarProps) {
 
       {/* Refined 1.5px gradient border ring */}
       <div className="relative rounded-full bg-gradient-to-b from-white/30 via-[#63B3ED]/40 to-white/[0.07] p-[1.5px] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.85)]">
-        <div className="relative flex h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-full bg-[#11151D] sm:h-[84px] sm:w-[84px]">
+        <div className="relative flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-full bg-[#11151D] sm:h-[84px] sm:w-[84px]">
           {avatarUrl ? (
             <Image
               src={avatarUrl}
               alt={name}
               fill
-              sizes="(max-width: 640px) 72px, 84px"
+              sizes="(max-width: 640px) 76px, 84px"
               priority
               className="object-cover"
             />

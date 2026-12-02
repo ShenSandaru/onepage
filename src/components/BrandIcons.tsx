@@ -1,4 +1,4 @@
-import { Globe, Mail } from "lucide-react";
+import { FileText, Globe, Mail } from "lucide-react";
 import type { PlatformIconName } from "@/config/profile";
 
 interface PlatformIconProps {
@@ -37,6 +37,9 @@ export function PlatformIcon({ name, className = "h-5 w-5" }: PlatformIconProps)
 
     case "portfolio":
       return <Globe className={className} strokeWidth={1.85} aria-hidden="true" />;
+
+    case "cv":
+      return <FileText className={className} strokeWidth={1.85} aria-hidden="true" />;
 
     case "x":
       return (
