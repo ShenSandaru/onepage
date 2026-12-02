@@ -99,8 +99,8 @@ const cleanEmail = contactEndpoints.email.trim();
  * Update your personal details, avatar, and external URLs here.
  */
 export const profileConfig: ProfileConfig = {
-  name: "Shen Sandaru",
-  initials: "SS",
+  name: "Shen Rathnayaka",
+  initials: "SR",
   role: "IT Undergraduate | Software Developer",
   bio: "Passionate about software engineering, building useful digital products, and exploring new technologies.",
   location: "Based in Colombo, Sri Lanka",
@@ -110,9 +110,9 @@ export const profileConfig: ProfileConfig = {
     label: "Open to opportunities",
   },
   seo: {
-    title: "Shen Sandaru — IT Undergraduate | Software Developer",
+    title: "Shen Rathnayaka — IT Undergraduate | Software Developer",
     description:
-      "Passionate about software engineering, building useful digital products, and exploring new technologies. Connect with Shen Sandaru.",
+      "Passionate about software engineering, building useful digital products, and exploring new technologies. Connect with Shen Rathnayaka.",
     url: contactEndpoints.portfolio || undefined,
   },
   contactLinks: [
