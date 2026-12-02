@@ -30,6 +30,11 @@ export interface ProfileConfig {
   bio: string;
   /** Optional location line shown subtly in the hero */
   location?: string;
+  /** Optional international timezone shown subtly beside location */
+  timezone?: {
+    iana: string;
+    utcOffset: string;
+  };
   /** Set to a path in /public (e.g. "/avatar.jpg") or an external image URL to show a photo */
   avatarUrl?: string;
   availability: {
@@ -104,6 +109,10 @@ export const profileConfig: ProfileConfig = {
   role: "IT Undergraduate | Software Developer",
   bio: "Passionate about software engineering, building useful digital products, and exploring new technologies.",
   location: "Based in Colombo, Sri Lanka",
+  timezone: {
+    iana: "Asia/Colombo",
+    utcOffset: "UTC+5:30",
+  },
   avatarUrl: "https://www.shenrathnayaka.me/profilePic/dp.png",
   availability: {
     show: true,

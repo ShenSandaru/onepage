@@ -1,11 +1,18 @@
 import { MapPin } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import { LocalTime } from "@/components/LocalTime";
 import type { ProfileConfig } from "@/config/profile";
 
 interface HeroProps {
   profile: Pick<
     ProfileConfig,
-    "name" | "initials" | "role" | "bio" | "location" | "avatarUrl" | "availability"
+    | "name"
+    | "initials"
+    | "role"
+    | "location"
+    | "timezone"
+    | "avatarUrl"
+    | "availability"
   >;
 }
 
@@ -70,19 +77,27 @@ export function Hero({ profile }: HeroProps) {
               )}
             </p>
 
-            <p className="mx-auto mt-2.5 max-w-[36ch] text-[13.5px] leading-[1.6] text-[#929BAA] min-[375px]:text-sm sm:mx-0 sm:mt-3 sm:max-w-[54ch] sm:text-[15px] sm:leading-[1.65]">
-              {profile.bio}
-            </p>
-
-            {profile.location && (
-              <p className="mt-2.5 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#7D8799] sm:mt-3 sm:justify-start sm:text-[13px]">
-                <MapPin
-                  className="h-3.5 w-3.5 shrink-0 text-[#63B3ED]/85"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-                <span>{profile.location}</span>
-              </p>
+            {(profile.location || profile.timezone) && (
+              <div className="mt-2.5 flex flex-col items-center gap-1 text-xs font-medium text-[#7D8799] sm:mt-3 sm:items-start sm:text-[13px]">
+                {profile.location && (
+                  <p className="inline-flex items-center gap-1.5">
+                    <MapPin
+                      className="h-3.5 w-3.5 shrink-0 text-[#63B3ED]/85"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                    <span>{profile.location}</span>
+                  </p>
+                )}
+                {profile.timezone && (
+                  <p>
+                    <LocalTime
+                      iana={profile.timezone.iana}
+                      utcOffset={profile.timezone.utcOffset}
+                    />
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </div>
